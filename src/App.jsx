@@ -10,19 +10,19 @@ export default function App() {
   const [toLearn, setToLearn] = useState([]);
   const [learned, setLearned] = useState([]);
 
-  // 📥 LocalStorage
+  // LocalStorage
   useEffect(() => {
     setConcepts(JSON.parse(localStorage.getItem("concepts")) || []);
     setToLearn(JSON.parse(localStorage.getItem("toLearn")) || []);
     setLearned(JSON.parse(localStorage.getItem("learned")) || []);
   }, []);
 
-  // 💾 Save
+  // Save
   useEffect(() => localStorage.setItem("concepts", JSON.stringify(concepts)), [concepts]);
   useEffect(() => localStorage.setItem("toLearn", JSON.stringify(toLearn)), [toLearn]);
   useEffect(() => localStorage.setItem("learned", JSON.stringify(learned)), [learned]);
 
-  // ➕ Додати
+  // Додати
   const addConcept = (newConcept) => setConcepts([...concepts, { id: Date.now(), ...newConcept }]);
   
   const markLearned = (id) => {
